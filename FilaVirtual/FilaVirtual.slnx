@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="../FilaVirtual.Api/FilaVirtual.Api.csproj" />
+  <Project Path="../FilaVirtual.Domain/FilaVirtual.Domain.csproj" />
+  <Project Path="../FilaVirtual.Tests/FilaVirtual.Tests.csproj" />
+  <Project Path="FilaVirtual.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>
