@@ -1,15 +1,25 @@
-﻿namespace FilaVirtual
+﻿using FilaVirtual.Services;
+
+namespace FilaVirtual
 {
     public partial class App : Application
     {
-        public App()
+
+
+        private readonly AppLifecycleService _lifecycle;
+
+        public App(AppLifecycleService lifecycle)
         {
             InitializeComponent();
+            _lifecycle = lifecycle;
         }
 
-        protected override Window CreateWindow(IActivationState? activationState)
+        protected override Microsoft.Maui.Controls.Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new MainPage()) { Title = "FilaVirtual" };
+            var window = new Microsoft.Maui.Controls.Window(new MainPage()) { Title = "FilaVirtual" };
+            window.Resumed += (_, _) => _lifecycle.NotificarPrimerPlano();
+            window.Activated += (_, _) => _lifecycle.NotificarPrimerPlano();
+            return window;
         }
     }
 }

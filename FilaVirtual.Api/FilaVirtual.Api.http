@@ -1,6 +1,38 @@
-@FilaVirtual.Api_HostAddress = http://localhost:5213
+@host = http://localhost:5213
 
-GET {{FilaVirtual.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Ver servicios y puestos abiertos
+GET {{host}}/api/servicios
 
-###
+### Ver cola activa de Caja
+GET {{host}}/api/operador/caja
+
+### Ver cola activa de Servicio al cliente
+GET {{host}}/api/operador/sac
+
+### Llamar al siguiente en Caja
+POST {{host}}/api/operador/caja/llamar-siguiente
+
+### Llamar al siguiente en Servicio al cliente
+POST {{host}}/api/operador/sac/llamar-siguiente
+
+### Finalizar atención (pega aquí el id del turno llamado)
+POST {{host}}/api/operador/caja/finalizar/00000000-0000-0000-0000-000000000000
+
+### Marcar ausente (pega aquí el id del turno llamado)
+POST {{host}}/api/operador/caja/ausente/00000000-0000-0000-0000-000000000000
+
+### Cambiar puestos abiertos de Caja
+PUT {{host}}/api/operador/caja/puestos
+Content-Type: application/json
+
+{
+  "puestosAbiertos": 2
+}
+
+### Cambiar puestos abiertos de Servicio al cliente
+PUT {{host}}/api/operador/sac/puestos
+Content-Type: application/json
+
+{
+  "puestosAbiertos": 2
+}
